@@ -3,7 +3,6 @@
 import json
 import os
 
-import pandas as pd
 import requests
 import streamlit as st
 
@@ -197,8 +196,7 @@ with tab_eval:
                     progress.progress((i + 1) / len(test_questions))
 
                 if rows:
-                    df = pd.DataFrame(rows)
-                    st.dataframe(df)
+                    st.dataframe(rows)
                     scores = [r["Оценка судьи"] for r in rows if r["Оценка судьи"] > 0]
                     avg = sum(scores) / len(scores) if scores else 0
                     pct = sum(1 for r in rows if r["Критик нашёл"]) / len(rows) * 100
